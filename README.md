@@ -1,28 +1,44 @@
-# Taskboard: React frontend (JWT auth)
+# Taskboard: React Frontend (JWT Auth)
 
-React + Vite client for the full-stack To-Do app. It talks to the Express/MongoDB backend in `/backend`.
+React + Vite client for a full-stack To-Do app with JWT authentication. It talks to an Express and MongoDB backend that lives in a separate repository.
 
-## Run
+- **Backend repository:** https://github.com/D1PS0N/todo-auth-backend
+- **Frontend repository:** https://github.com/D1PS0N/todo-auth-frontend
 
-```bash
-npm install
-cp .env.example .env     # set VITE_API_URL if the backend is not on port 3000
-npm run dev
-```
+## Tech Stack
 
-## Features
-- Login and signup against `/api/auth/login` and `/api/auth/register`
-- JWT kept in memory and sent as `Authorization: Bearer <token>` on every request
-- Protected `/dashboard` route that redirects to `/login` when signed out
-- Task CRUD (title, description, due date, `isCompleted`) with loading skeletons and error banners
-- Tasks are removed from the UI only after the server confirms deletion
+- React with Vite
+- React Router (protected routes)
+- Axios-style API layer with a Bearer token header
+- Context API for authentication state
 
-## Expected API
-| Method | Route | Purpose |
-|---|---|---|
-| POST | /api/auth/register | Create user |
-| POST | /api/auth/login | Returns `{ token }` |
-| GET | /api/tasks | List the user's tasks |
-| POST | /api/tasks | Create a task |
-| PUT | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
+## Prerequisites
+
+- Node.js 18 or newer
+- The backend running first (see the backend repository's README)
+
+## Setup and Run
+
+1. Clone the repository and open the folder:
+   ```
+   git clone https://github.com/D1PS0N/todo-auth-frontend.git
+   cd todo-auth-frontend
+   ```
+2. Install dependencies:
+   ```
+   npm install
+   ```
+3. Create your environment file from the template:
+   ```
+   cp .env.example .env
+   ```
+   On Windows PowerShell, use `copy .env.example .env`.
+4. Set the backend address in `.env` if it is not on port 3000:
+   ```
+   VITE_API_URL=http://localhost:3000
+   ```
+5. Start the backend first, then run the frontend:
+   ```
+   npm run dev
+   ```
+6. Open http://localhost:5173 in
